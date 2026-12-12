@@ -8,8 +8,10 @@ async function connectDB() {
   const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/new_aura';
 
   try {
+    const timeoutMs = process.env.USE_EMBEDDED_MONGO === 'false' ? 15000 : 2500;
     await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 2500,
+      serverSelectionTimeoutMS: timeoutMs,
+      dbName: process.env.MONGODB_DB_NAME || 'new_aura',
     });
     console.log(`MongoDB connected: ${mongoose.connection.host}`);
     return mongoose.connection;
